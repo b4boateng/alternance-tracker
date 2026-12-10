@@ -1,0 +1,104 @@
+package com.portfolio.alternance_tracker.application;
+
+import com.portfolio.alternance_tracker.application.dto.ApplicationRequest;
+import com.portfolio.alternance_tracker.application.dto.ApplicationResponse;
+import com.portfolio.alternance_tracker.company.Company;
+import com.portfolio.alternance_tracker.company.CompanyRepository;
+import com.portfolio.alternance_tracker.interview.dto.InterviewStageResponse;
+import com.portfolio.alternance_tracker.user.User;
+import com.portfolio.alternance_tracker.user.UserRepository;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class ApplicationService {
+    private final ApplicationRepository applicationRepository;
+    private final CompanyRepository companyRepository;
+    private final UserRepository userRepository;
+
+    public ApplicationService(ApplicationRepository applicationRepository, CompanyRepository companyRepository, UserRepository userRepository) {
+        this.applicationRepository = applicationRepository;
+        this.companyRepository = companyRepository;
+        this.userRepository =  userRepository;
+    }
+
+    private User getCurrentUser() {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+
+        //change null to exception after adding exceptions
+        return userRepository.findByUsername(username).orElseThrow(null);
+    }
+
+    private ApplicationResponse toApplicationResponse(Application application) {
+        List<InterviewStageResponse> stageResponses = application.getInterview() == null
+                ? List.of()
+                : application.getInterview().stream()
+                .map(stage -> new InterviewStageResponse(
+                        stage.getId(),
+                        stage.getStageName(),
+                        stage.getScheduledAt(),
+                        stage.getInterviewerName(),
+                        stage.getFeedback(),
+                        stage.getPassed()
+                ))
+                .toList();
+
+        return new ApplicationResponse(
+                application.getId(),
+                application.getCompany().getName(),
+                application.getCompany().getCity(),
+                application.getJobTitle(),
+                application.getContractType(),
+                application.getStatus(),
+                application.getAppliedDate(),
+                application.getJobPostingUrl(),
+                application.getNotes(),
+                stageResponses
+        );}
+
+    public List<ApplicationResponse> getApplications() {     List<Application> app = applicationRepository.findAll();
+
+       return Collections.singletonList(toApplicationResponse((Application) app));
+
+    }
+
+    public ApplicationResponse getApplicationById(Long id){
+        //add exceptions later
+        Application app = applicationRepository.findById(id).orElse(null);
+        return toApplicationResponse(app);
+    }
+
+    public ApplicationResponse createApplication(ApplicationRequest applicationRequest){
+        User currentUser = getCurrentUser();
+        Optional<Company> companyOpt = companyRepository.findById(applicationRequest.companyId());
+        //exception to go here
+        Company company = companyOpt.orElseThrow(() -> new RuntimeException("Company not found"));
+        Status status = (applicationRequest.status() != null) ? applicationRequest.status() : Status.WISHLIST;
+        Application app = new Application(company, currentUser, List.of(), applicationRequest.notes(), applicationRequest.jobPostingUrl(), applicationRequest.appliedDate(),  status, applicationRequest.contractType(), applicationRequest.jobTitle() );
+        Application application = applicationRepository.save(app);
+        return toApplicationResponse(application);
+    }
+
+    public ApplicationResponse updateApplicationById(Long id, ApplicationRequest applicationRequest){
+        Application application = applicationRepository.findById(id).orElse(null);
+        application.setJobTitle(applicationRequest.jobTitle());
+        application.setContractType(applicationRequest.contractType());
+        application.setAppliedDate(applicationRequest.appliedDate());
+        application.setJobPostingUrl(applicationRequest.jobPostingUrl());
+        application.setNotes(applicationRequest.notes());
+
+        Application applicationUpdated = applicationRepository.save(application);
+
+        return toApplicationResponse(applicationUpdated);
+    }
+
+    public void deleteApplicationById(Long id){
+        Application application = applicationRepository.findById(id).orElse(null);
+        applicationRepository.delete(application);
+
+    }
+}

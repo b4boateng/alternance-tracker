@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: alternance_postgres
+    environment:
+      POSTGRES_DB: alternance_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5434:5432"
+    volumes:
+      - alternance_pgdata:/var/lib/postgresql/data
+volumes:
+  alternance_pgdata:
+    
