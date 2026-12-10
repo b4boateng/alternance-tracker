@@ -2,6 +2,8 @@ package com.portfolio.alternance_tracker.company;
 
 import com.portfolio.alternance_tracker.company.dto.CompanyRequest;
 import com.portfolio.alternance_tracker.company.dto.CompanyResponse;
+import com.portfolio.alternance_tracker.exception.ResourceAlreadyExistsException;
+import com.portfolio.alternance_tracker.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -24,18 +26,22 @@ public class CompanyService {
     }
 
     public CompanyResponse getCompanyById(Long id) {
-        Company company = companyRepository.findById(id).orElse(null);
+        Company company = companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found with id: " + id));
         return toCompanyResponse(company);
     }
 
     public CompanyResponse createCompany(CompanyRequest companyRequest) {
         Company company = new Company(companyRequest.name(), companyRequest.city(), companyRequest.industry(), companyRequest.websiteUrl());
+        if (companyRepository.existsByName((company.getName()))) {
+            throw new ResourceAlreadyExistsException("Company with name " + company.getName() + " already exists");
+        }
+
         Company created = companyRepository.save(company);
         return toCompanyResponse(created);
     }
 
     public CompanyResponse updateCompanyById(Long id, CompanyRequest companyRequest) {
-        Company company = companyRepository.findById(id).orElse(null);
+        Company company = companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found with id: " + id));
         company.setName(companyRequest.name());
         company.setCity(companyRequest.city());
         company.setIndustry(companyRequest.industry());
@@ -45,7 +51,7 @@ public class CompanyService {
     }
 
     public void deleteCompany(Long id) {
-        Company company = companyRepository.findById(id).orElse(null);
+        Company company = companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found with id: " + id));
         companyRepository.delete(company);
 
     }
