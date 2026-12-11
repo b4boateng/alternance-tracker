@@ -1,5 +1,6 @@
 package com.portfolio.alternance_tracker.interview.dto;
 
+import com.portfolio.alternance_tracker.application.Application;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
+@Table(name = "companies")
 public class Company {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,9 +15,9 @@ public class Company {
     private String name;
     @Column(nullable = false)
     private String city;
-    @Column(nullable = false, unique = false)
+    @Column
     private String industry;
-    @Column(nullable = false, unique = false)
+    @Column
     private String websiteUrl;
 
     public Company() {

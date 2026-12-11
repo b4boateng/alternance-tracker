@@ -12,6 +12,7 @@ import java.util.List;
 import static jakarta.persistence.CascadeType.ALL;
 
 @Entity
+@Table(name = "applications")
 public class Application {
 
     @Id

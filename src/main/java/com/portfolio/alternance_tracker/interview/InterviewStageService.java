@@ -1,14 +1,12 @@
 package com.portfolio.alternance_tracker.interview;
 
+import com.portfolio.alternance_tracker.application.Application;
 import com.portfolio.alternance_tracker.application.ApplicationRepository;
-import com.portfolio.alternance_tracker.company.CompanyRepository;
 import com.portfolio.alternance_tracker.exception.ResourceNotFoundException;
 import com.portfolio.alternance_tracker.interview.dto.InterviewStageRequest;
 import com.portfolio.alternance_tracker.interview.dto.InterviewStageResponse;
-import com.portfolio.alternance_tracker.user.UserRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -27,8 +25,7 @@ public class InterviewStageService {
     }
 
     public List<InterviewStageResponse> getInterviewStages() {
-       List<InterviewStage> interviewStage = interviewStageRepository.findAll();
-       return Collections.singletonList(toInterviewStageResponse((InterviewStage) interviewStage));
+       return interviewStageRepository.findAll().stream().map(stage -> toInterviewStageResponse(stage)).toList();
 
     }
 
@@ -37,8 +34,12 @@ public class InterviewStageService {
         return toInterviewStageResponse(interviewStage);
     }
 
-    public InterviewStageResponse createInterviewStage(InterviewStageRequest interviewStage) {
-        InterviewStage interviewStageEntity = new InterviewStage(interviewStage.passed(), interviewStage.feedback(), interviewStage.scheduledAt().atStartOfDay(), interviewStage.stageName());
+    public InterviewStageResponse createInterviewStage(InterviewStageRequest interviewStage, Long applicationId) {
+        Application application = applicationRepository.findById(applicationId).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +applicationId));
+
+        InterviewStage interviewStageEntity = new InterviewStage(interviewStage.passed(), interviewStage.feedback(), interviewStage.scheduledAt().atStartOfDay(), interviewStage.stageName() );
+        interviewStageEntity.setApplication(application);
+
         InterviewStage created =  interviewStageRepository.save(interviewStageEntity);
         return toInterviewStageResponse(created);
     }

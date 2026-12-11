@@ -28,7 +28,7 @@ public class User{
 
     @Column( nullable = false)
     @Enumerated(EnumType.STRING)
-    private Role role;
+    private Role role ;
     public User() {
 
     }
@@ -40,10 +40,11 @@ public class User{
 
 
 
-    public User(String username, String password, String email ) {
+    public User(String username, String password, String email, Role role) {
         this.username = username;
         this.password = password;
         this.email = email;
+        this.role = Role.valueOf("ROLE_USER");
     }
 
     public void setPassword(String password) {

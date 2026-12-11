@@ -10,6 +10,7 @@ import com.portfolio.alternance_tracker.user.User;
 import com.portfolio.alternance_tracker.user.UserRepository;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.List;
@@ -61,18 +62,20 @@ public class ApplicationService {
                 stageResponses
         );}
 
-    public List<ApplicationResponse> getApplications() {     List<Application> app = applicationRepository.findAll();
-
-       return Collections.singletonList(toApplicationResponse((Application) app));
+    @Transactional(readOnly = true)
+    public List<ApplicationResponse> getApplications() {
+       return applicationRepository.findAll().stream().map(application -> toApplicationResponse(application)).toList();
 
     }
 
+    @Transactional(readOnly = true)
     public ApplicationResponse getApplicationById(Long id){
         //add exceptions later
         Application app = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
         return toApplicationResponse(app);
     }
 
+    @Transactional
     public ApplicationResponse createApplication(ApplicationRequest applicationRequest){
         User currentUser = getCurrentUser();
         Optional<Company> companyOpt = companyRepository.findById(applicationRequest.companyId());
@@ -83,6 +86,7 @@ public class ApplicationService {
         return toApplicationResponse(application);
     }
 
+    @Transactional
     public ApplicationResponse updateApplicationById(Long id, ApplicationRequest applicationRequest){
         Application application = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
         application.setJobTitle(applicationRequest.jobTitle());
@@ -96,6 +100,7 @@ public class ApplicationService {
         return toApplicationResponse(applicationUpdated);
     }
 
+    @Transactional
     public void deleteApplicationById(Long id){
         Application application = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
         applicationRepository.delete(application);

@@ -5,6 +5,7 @@ import com.portfolio.alternance_tracker.company.dto.CompanyResponse;
 import com.portfolio.alternance_tracker.exception.ResourceAlreadyExistsException;
 import com.portfolio.alternance_tracker.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
 import java.util.List;
@@ -20,26 +21,30 @@ public class CompanyService {
         return new CompanyResponse(company.getId(), company.getName(), company.getCity(), company.getIndustry(), company.getWebsiteUrl());
     }
 
+    @Transactional(readOnly = true)
     public List<CompanyResponse> getCompanies() {
-        List<Company> company = companyRepository.findAll();
-        return Collections.singletonList(toCompanyResponse((Company) company));
+        return companyRepository.findAll().stream().map(company ->toCompanyResponse(company)).toList();
+
     }
 
+    @Transactional(readOnly = true)
     public CompanyResponse getCompanyById(Long id) {
         Company company = companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found with id: " + id));
         return toCompanyResponse(company);
     }
 
+    @Transactional
     public CompanyResponse createCompany(CompanyRequest companyRequest) {
         Company company = new Company(companyRequest.name(), companyRequest.city(), companyRequest.industry(), companyRequest.websiteUrl());
-        if (companyRepository.existsByName((company.getName()))) {
-            throw new ResourceAlreadyExistsException("Company with name " + company.getName() + " already exists");
+        if (companyRepository.existsByNameIgnoreCase((companyRequest.name()))) {
+            throw new ResourceAlreadyExistsException("Company with name " + companyRequest.name() + " already exists");
         }
 
         Company created = companyRepository.save(company);
         return toCompanyResponse(created);
     }
 
+    @Transactional
     public CompanyResponse updateCompanyById(Long id, CompanyRequest companyRequest) {
         Company company = companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found with id: " + id));
         company.setName(companyRequest.name());
@@ -50,6 +55,7 @@ public class CompanyService {
         return toCompanyResponse(updated);
     }
 
+    @Transactional
     public void deleteCompany(Long id) {
         Company company = companyRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Company not found with id: " + id));
         companyRepository.delete(company);

@@ -2,6 +2,7 @@ package com.portfolio.alternance_tracker.interview;
 
 import com.portfolio.alternance_tracker.interview.dto.InterviewStageRequest;
 import com.portfolio.alternance_tracker.interview.dto.InterviewStageResponse;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,7 +14,7 @@ public class InterviewStageController {
     public InterviewStageController(InterviewStageService interviewStageService) {
         this.interviewStageService = interviewStageService;
     }
-    @GetMapping("/api/interview")
+    @GetMapping("/api/applications/{id}/stages")
     public List<InterviewStageResponse> getInterview() {
         return interviewStageService.getInterviewStages();
     }
@@ -24,12 +25,12 @@ public class InterviewStageController {
     }
 
     @PostMapping("api/interview")
-    public InterviewStageResponse createInterviewStage(@RequestBody InterviewStageRequest interviewStageRequest) {
-        return interviewStageService.createInterviewStage(interviewStageRequest);
+    public InterviewStageResponse createInterviewStage(@Valid @RequestBody InterviewStageRequest interviewStageRequest, Long applicationId) {
+        return interviewStageService.createInterviewStage(interviewStageRequest, applicationId);
     }
 
-    @PutMapping("/api/interview/{id}")
-    public InterviewStageResponse updateInterviewStage(@PathVariable long id, @RequestBody InterviewStageRequest interviewStageRequest) {
+    @PatchMapping("/api/stages/{id}")
+    public InterviewStageResponse updateInterviewStage(@PathVariable long id, @Valid @RequestBody InterviewStageRequest interviewStageRequest) {
         return interviewStageService.updateInterviewStage(id, interviewStageRequest);
     }
 
