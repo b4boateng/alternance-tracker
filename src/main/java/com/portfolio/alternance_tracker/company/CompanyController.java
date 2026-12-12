@@ -3,6 +3,7 @@ package com.portfolio.alternance_tracker.company;
 import com.portfolio.alternance_tracker.company.dto.CompanyRequest;
 import com.portfolio.alternance_tracker.company.dto.CompanyResponse;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,27 +15,32 @@ public class CompanyController {
  public CompanyController(CompanyService companyService) {
      this.companyService = companyService;
  }
-    @GetMapping("/api/companies")
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
     public List<CompanyResponse> getCompanies() {
         return companyService.getCompanies();
     }
 
-    @GetMapping("/api/companies/{id}")
+    @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
     public CompanyResponse getCompany(@PathVariable Long id) {
      return companyService.getCompanyById(id);
     }
 
-    @PostMapping("/api/companies")
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public CompanyResponse createCompany(@Valid @RequestBody CompanyRequest companyRequest) {
      return companyService.createCompany(companyRequest);
     }
 
-    @PutMapping("api/companies/{id}")
+    @PutMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
     public CompanyResponse updateCompanyById(@Valid @RequestBody CompanyRequest companyRequest, @PathVariable Long id) {
      return companyService.updateCompanyById(id, companyRequest);
     }
 
-    @DeleteMapping("/api/companies/{id}")
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteCompany(@PathVariable Long id) {
       companyService.deleteCompany(id);
     }

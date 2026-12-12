@@ -8,6 +8,6 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-public record InterviewStageRequest (@NotBlank String stageName, @NotNull LocalDate scheduledAt, @Size(max = 100, message= "Interviewer name must not exceed 100 characters") String interviewerName, String feedback, Boolean passed) {
+public record InterviewStageRequest (@NotBlank String stageName, @NotNull LocalDateTime scheduledAt, @Size(max = 100, message= "Interviewer name must not exceed 100 characters") String interviewerName, String feedback, Boolean passed) {
 
 }

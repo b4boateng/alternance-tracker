@@ -40,7 +40,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(BadCredentialsException.class)
-    public ProblemDetail handleBadCredentialsException(MethodArgumentNotValidException exception) {
+    public ProblemDetail handleBadCredentialsException(handleBadCredentialsException exception) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
         problem.setTitle("Authentication Failed");
         problem.setProperty("timestamp", Instant.now());

@@ -44,7 +44,7 @@ public class User{
         this.username = username;
         this.password = password;
         this.email = email;
-        this.role = Role.valueOf("ROLE_USER");
+        this.role = Role.ROLE_USER;
     }
 
     public void setPassword(String password) {
