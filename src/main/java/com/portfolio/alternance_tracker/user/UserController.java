@@ -2,10 +2,7 @@ package com.portfolio.alternance_tracker.user;
 
 import com.portfolio.alternance_tracker.user.dto.UserResponse;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("api/users")
@@ -18,7 +15,7 @@ public class UserController {
 
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public UserResponse getUserDetails(Long id){
+    public UserResponse getUserDetails(@PathVariable Long id){
         return userService.giveUserDetails(id);
     }
 }

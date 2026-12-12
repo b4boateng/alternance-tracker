@@ -89,6 +89,10 @@ public class ApplicationService {
     @Transactional
     public ApplicationResponse updateApplicationById(Long id, ApplicationRequest applicationRequest){
         Application application = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
+        Company company = companyRepository.findById(applicationRequest.companyId()).orElseThrow(() -> new ResourceNotFoundException("Company not found"));
+
+        application.setCompany(company);
+        application.setStatus(applicationRequest.status());
         application.setJobTitle(applicationRequest.jobTitle());
         application.setContractType(applicationRequest.contractType());
         application.setAppliedDate(applicationRequest.appliedDate());

@@ -20,6 +20,7 @@ public class GlobalExceptionHandler {
         problem.setTitle("Resource Not Fond");
         problem.setProperty("timestamp", Instant.now());
 
+
         return problem;
     }
 
@@ -40,7 +41,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(BadCredentialsException.class)
-    public ProblemDetail handleBadCredentialsException(handleBadCredentialsException exception) {
+    public ProblemDetail handleBadCredentialsException(BadCredentialsException exception) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, exception.getMessage());
         problem.setTitle("Authentication Failed");
         problem.setProperty("timestamp", Instant.now());
@@ -55,6 +56,7 @@ public class GlobalExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed for one or more fields");
         problem.setTitle("Bad Request");
         problem.setProperty("timestamp", Instant.now());
+        problem.setProperty("errors", fieldErrors);
         return problem;
     }
 
