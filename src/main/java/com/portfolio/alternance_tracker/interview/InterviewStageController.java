@@ -19,13 +19,13 @@ public class InterviewStageController {
 
     @PostMapping("api/applications/{id}/stages")
     @ResponseStatus(HttpStatus.OK)
-    public InterviewStageResponse createInterviewStage(@Valid @RequestBody InterviewStageRequest interviewStageRequest, @PathVariable Long applicationId) {
-        return interviewStageService.createInterviewStage(interviewStageRequest, applicationId);
+    public InterviewStageResponse createInterviewStage(@Valid @RequestBody InterviewStageRequest interviewStageRequest, @PathVariable Long id) {
+        return interviewStageService.createInterviewStage(interviewStageRequest, id);
     }
 
     @PatchMapping("/api/stages/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public InterviewStageResponse updateInterviewStage(@PathVariable long id, @Valid @RequestBody InterviewStageRequest interviewStageRequest) {
+    public InterviewStageResponse updateInterviewStage(@PathVariable Long id, @Valid @RequestBody InterviewStageRequest interviewStageRequest) {
         return interviewStageService.updateInterviewStage(id, interviewStageRequest);
     }
 }
