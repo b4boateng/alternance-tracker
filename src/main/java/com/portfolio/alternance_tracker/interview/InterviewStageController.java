@@ -18,7 +18,7 @@ public class InterviewStageController {
 
 
     @PostMapping("api/applications/{id}/stages")
-    @ResponseStatus(HttpStatus.OK)
+    @ResponseStatus(HttpStatus.CREATED)
     public InterviewStageResponse createInterviewStage(@Valid @RequestBody InterviewStageRequest interviewStageRequest, @PathVariable Long id) {
         return interviewStageService.createInterviewStage(interviewStageRequest, id);
     }
