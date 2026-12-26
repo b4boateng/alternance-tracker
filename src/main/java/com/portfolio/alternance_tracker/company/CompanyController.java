@@ -3,6 +3,8 @@ package com.portfolio.alternance_tracker.company;
 import com.portfolio.alternance_tracker.company.dto.CompanyRequest;
 import com.portfolio.alternance_tracker.company.dto.CompanyResponse;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,8 +19,8 @@ public class CompanyController {
  }
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<CompanyResponse> getCompanies() {
-        return companyService.getCompanies();
+    public Page<CompanyResponse> getCompanies(String city, Pageable pageable) {
+        return companyService.getCompanies(city, pageable);
     }
 
     @GetMapping("/{id}")

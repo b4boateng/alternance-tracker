@@ -8,6 +8,8 @@ import com.portfolio.alternance_tracker.exception.ResourceNotFoundException;
 import com.portfolio.alternance_tracker.interview.dto.InterviewStageResponse;
 import com.portfolio.alternance_tracker.user.User;
 import com.portfolio.alternance_tracker.user.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -63,8 +65,9 @@ public class ApplicationService {
         );}
 
     @Transactional(readOnly = true)
-    public List<ApplicationResponse> getApplications() {
-       return applicationRepository.findAll().stream().map(application -> toApplicationResponse(application)).toList();
+    public Page<ApplicationResponse> getApplications(Long userId, Pageable pageable) {
+       return applicationRepository.findByUserId(userId, pageable).map(application -> toApplicationResponse(application));
+
 
     }
 

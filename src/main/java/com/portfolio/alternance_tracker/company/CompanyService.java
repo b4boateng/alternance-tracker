@@ -5,8 +5,8 @@ import com.portfolio.alternance_tracker.company.dto.CompanyResponse;
 import com.portfolio.alternance_tracker.exception.ResourceAlreadyExistsException;
 import com.portfolio.alternance_tracker.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.transaction.annotation.Transactional;import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import java.util.Collections;
 import java.util.List;
 
@@ -22,9 +22,12 @@ public class CompanyService {
     }
 
     @Transactional(readOnly = true)
-    public List<CompanyResponse> getCompanies() {
-        return companyRepository.findAll().stream().map(company ->toCompanyResponse(company)).toList();
+    public Page<CompanyResponse> getCompanies(String city, Pageable pageable) {
+        Page<Company> companiesPage = (city != null && !city.isBlank())
+                ? companyRepository.findByCityIgnoreCase(city, pageable)
+                : companyRepository.findAll(pageable);
 
+        return companiesPage.map(this::toCompanyResponse);
     }
 
     @Transactional(readOnly = true)

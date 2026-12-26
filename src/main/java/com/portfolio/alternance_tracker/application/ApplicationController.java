@@ -3,6 +3,8 @@ package com.portfolio.alternance_tracker.application;
 import com.portfolio.alternance_tracker.application.dto.ApplicationRequest;
 import com.portfolio.alternance_tracker.application.dto.ApplicationResponse;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,9 +22,9 @@ public class ApplicationController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public List<ApplicationResponse> getApplications() {
+    public Page<ApplicationResponse> getApplications(Long userId, Pageable pageable) {
 
-        return applicationService.getApplications() ;
+        return applicationService.getApplications(userId, pageable) ;
     }
 
     @GetMapping("/{id}")
