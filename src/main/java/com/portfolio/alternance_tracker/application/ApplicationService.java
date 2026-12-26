@@ -65,8 +65,9 @@ public class ApplicationService {
         );}
 
     @Transactional(readOnly = true)
-    public Page<ApplicationResponse> getApplications(Long userId, Pageable pageable) {
-       return applicationRepository.findByUserId(userId, pageable).map(application -> toApplicationResponse(application));
+    public Page<ApplicationResponse> getApplications( Pageable pageable) {
+        User currentUser = getCurrentUser();
+       return applicationRepository.findByUserId(currentUser.getId(), pageable ).map(application -> toApplicationResponse(application));
 
 
     }

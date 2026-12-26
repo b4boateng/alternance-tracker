@@ -22,6 +22,7 @@ public class CompanyService {
         return new CompanyResponse(company.getId(), company.getName(), company.getCity(), company.getIndustry(), company.getWebsiteUrl());
     }
 
+
     @Transactional(readOnly = true)
     public Page<CompanyResponse> getCompanies(String city, Pageable pageable) {
         Page<Company> companiesPage = (city != null && !city.isBlank())

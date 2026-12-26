@@ -22,9 +22,9 @@ public class ApplicationController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Page<ApplicationResponse> getApplications(Long userId, Pageable pageable) {
+    public Page<ApplicationResponse> getApplications( Pageable pageable) {
 
-        return applicationService.getApplications(userId, pageable) ;
+        return applicationService.getApplications(pageable) ;
     }
 
     @GetMapping("/{id}")
@@ -47,7 +47,8 @@ public class ApplicationController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteApplicationById(@PathVariable Long id){
+    public void deleteApplicationById(@PathVariable Long id)
+    {
         applicationService.deleteApplicationById(id);
     }
 }
