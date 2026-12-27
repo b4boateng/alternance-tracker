@@ -24,9 +24,9 @@ public class CompanyService {
 
 
     @Transactional(readOnly = true)
-    public Page<CompanyResponse> getCompanies(String city, Pageable pageable) {
-        Page<Company> companiesPage = (city != null && !city.isBlank())
-                ? companyRepository.findByCityIgnoreCase(city, pageable)
+    public Page<CompanyResponse> getCompanies(String search, Pageable pageable) {
+        Page<Company> companiesPage = (search != null && !search.isBlank())
+                ? companyRepository.search(pageable, search)
                 : companyRepository.findAll(pageable);
 
         return companiesPage.map(this::toCompanyResponse);

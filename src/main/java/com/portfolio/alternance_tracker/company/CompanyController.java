@@ -19,8 +19,8 @@ public class CompanyController {
  }
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Page<CompanyResponse> getCompanies(String city, Pageable pageable) {
-        return companyService.getCompanies(city, pageable);
+    public Page<CompanyResponse> getCompanies(@RequestParam(required = false)String search, Pageable pageable) {
+        return companyService.getCompanies(search, pageable);
     }
 
     @GetMapping("/{id}")
