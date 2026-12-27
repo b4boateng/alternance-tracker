@@ -41,7 +41,7 @@ public class InterviewStageService {
     public InterviewStageResponse createInterviewStage(InterviewStageRequest interviewStage, Long applicationId) {
         Application application = applicationRepository.findById(applicationId).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +applicationId));
 
-        InterviewStage interviewStageEntity = new InterviewStage(interviewStage.passed(), interviewStage.feedback(), interviewStage.scheduledAt(), interviewStage.stageName() );
+        InterviewStage interviewStageEntity = new InterviewStage(interviewStage.passed(), interviewStage.feedback(), interviewStage.scheduledAt(), interviewStage.stageName(), interviewStage.interviewerName() );
         interviewStageEntity.setApplication(application);
 
         InterviewStage created =  interviewStageRepository.save(interviewStageEntity);
@@ -53,6 +53,7 @@ public class InterviewStageService {
         InterviewStage interviewStage = interviewStageRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Interview stage not found with id:" +id));
         interviewStage.setStageName(interviewStageRequest.stageName());
         interviewStage.setScheduledAt(interviewStageRequest.scheduledAt());
+        interviewStage.setInterviewerName(interviewStageRequest.interviewerName());
         interviewStage.setFeedback(interviewStageRequest.feedback());
         interviewStage.setPassed(interviewStageRequest.passed());
 

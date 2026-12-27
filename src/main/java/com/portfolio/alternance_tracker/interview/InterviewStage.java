@@ -37,6 +37,15 @@ public class InterviewStage {
         this.stageName = stageName;
     }
 
+    public InterviewStage(Boolean passed, String feedback, LocalDateTime scheduledAt,  String stageName,  String interviewerName) {
+        this.passed = passed;
+        this.feedback = feedback;
+        this.scheduledAt = scheduledAt;
+        this.stageName = stageName;
+        this.interviewerName = interviewerName;
+
+    }
+
     public InterviewStage() {
 
     }

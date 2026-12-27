@@ -22,9 +22,12 @@ public class ApplicationController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Page<ApplicationResponse> getApplications( Pageable pageable) {
+    public Page<ApplicationResponse> getApplications(@RequestParam(required = false) Status status,
+                                                     @RequestParam(required = false) String city,
+                                                     @RequestParam(required = false) ContractType contractType,
+                                                     Pageable pageable) {
 
-        return applicationService.getApplications(pageable) ;
+        return applicationService.getApplications(pageable, status, city,  contractType) ;
     }
 
     @GetMapping("/{id}")
@@ -51,4 +54,6 @@ public class ApplicationController {
     {
         applicationService.deleteApplicationById(id);
     }
+
+
 }
