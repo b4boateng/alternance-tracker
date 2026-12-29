@@ -8,7 +8,6 @@ import com.portfolio.alternance_tracker.user.Role;
 import com.portfolio.alternance_tracker.user.User;
 import com.portfolio.alternance_tracker.user.UserRepository;
 import jakarta.validation.Valid;
-import org.apache.catalina.Authenticator;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
