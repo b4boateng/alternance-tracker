@@ -5,6 +5,7 @@ import com.portfolio.alternance_tracker.application.dto.ApplicationResponse;
 import com.portfolio.alternance_tracker.company.Company;
 import com.portfolio.alternance_tracker.company.CompanyRepository;
 import com.portfolio.alternance_tracker.exception.ResourceNotFoundException;
+import com.portfolio.alternance_tracker.exception.UnauthorizedException;
 import com.portfolio.alternance_tracker.interview.dto.InterviewStageResponse;
 import com.portfolio.alternance_tracker.user.User;
 import com.portfolio.alternance_tracker.user.UserRepository;
@@ -75,7 +76,7 @@ public class ApplicationService {
     @Transactional(readOnly = true)
     public ApplicationResponse getApplicationById(Long id){
         //add exceptions later
-        Application app = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
+        Application app = findOwnedApplication(id);
         return toApplicationResponse(app);
     }
 
@@ -92,7 +93,7 @@ public class ApplicationService {
 
     @Transactional
     public ApplicationResponse updateApplicationById(Long id, ApplicationRequest applicationRequest){
-        Application application = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
+        Application application = findOwnedApplication(id);
         Company company = companyRepository.findById(applicationRequest.companyId()).orElseThrow(() -> new ResourceNotFoundException("Company not found"));
 
         application.setCompany(company);
@@ -110,8 +111,19 @@ public class ApplicationService {
 
     @Transactional
     public void deleteApplicationById(Long id){
-        Application application = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
+        Application application = findOwnedApplication(id);
         applicationRepository.delete(application);
 
+    }
+
+
+    private Application findOwnedApplication(Long id){
+        Application application = applicationRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Application not found with id:" +id));
+
+        User currentUser = getCurrentUser();
+        if (!application.getUser().getId().equals(currentUser.getId())){
+            throw new UnauthorizedException("You are not allowed to perform this action");
+        }
+        return application;
     }
 }
